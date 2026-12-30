@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Visão geral — Beautiful Pets</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23081F33'/%3E%3Cg fill='%23FFD166'%3E%3Cellipse cx='50' cy='68' rx='24' ry='18'/%3E%3Cellipse cx='20' cy='44' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='61' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='81' cy='44' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/admin.css?v=20261230-29" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">Beautiful Pets<small>Painel do administrador</small></div>
+        <nav aria-label="Páginas do painel">
+          <a href="admin.html" class="active" aria-current="page">Visão geral</a>
+          <a href="admin-agendamentos.html">Agendamentos</a>
+          <a href="admin-precos.html">Preços</a>
+          <a href="admin-usuarios.html">Usuários</a>
+          <a href="admin-configuracoes.html">Configurações</a>
+        </nav>
+        <div class="spacer"></div>
+        <a class="side-btn" href="../index.html">← Voltar ao site</a>
+        <button class="side-btn" id="logoutBtn">Sair</button>
+      </aside>
+
+      <main id="conteudo" tabindex="-1" class="content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Visão geral</h1>
+            <p id="todayLabel"></p>
+          </div>
+          <div class="global-search">
+            <label class="sr-only" for="globalSearch">Buscar cliente, pet ou telefone</label>
+            <input
+              id="globalSearch"
+              type="search"
+              placeholder="Buscar cliente, pet ou telefone..."
+              autocomplete="off"
+              aria-expanded="false"
+              aria-controls="globalSearchResults"
+            />
+            <div class="global-search-results" id="globalSearchResults" hidden></div>
+          </div>
+          <button type="button" class="btn-small btn-primary btn-new-appt" data-new-appointment>
+            Novo agendamento
+          </button>
+          <div class="bell-wrap">
+            <button
+              class="bell"
+              id="bellBtn"
+              aria-label="Notificações"
+              aria-expanded="false"
+              aria-controls="notifPanel"
+              aria-haspopup="true"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+              </svg>
+              <span class="badge" id="bellBadge" hidden>0</span>
+            </button>
+            <div class="notif-panel" id="notifPanel" hidden>
+              <div class="notif-head">
+                <strong>Notificações</strong>
+                <button id="markAllBtn">Marcar todas como lidas</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <p class="notif-empty" role="status">Carregando notificações...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="ops-grid" aria-label="Painel do dia">
+          <article class="card ops-card ops-next">
+            <div class="label">Próximo atendimento</div>
+            <div class="value ops-value" id="nextApptTitle">—</div>
+            <div class="hint" id="nextApptHint">Carregando a agenda de hoje...</div>
+          </article>
+          <article class="card ops-card" id="overdueCard">
+            <div class="label">Pendentes / atrasados</div>
+            <div class="value ops-value" id="overdueCount">—</div>
+            <div class="hint" id="overdueHint"></div>
+            <a class="ops-link" href="admin-agendamentos.html?filtro=atrasados">Ver atrasados</a>
+          </article>
+          <article class="card ops-card">
+            <div class="label">Horários livres hoje</div>
+            <div class="value ops-value" id="freeSlotsCount">—</div>
+            <div class="hint" id="freeSlotsHint"></div>
+          </article>
+          <article class="card ops-card" id="overdueRemindersCard">
+            <div class="label">Lembretes vencidos</div>
+            <div class="value ops-value" id="overdueRemindersCount">—</div>
+            <div class="hint" id="overdueRemindersHint"></div>
+            <a class="ops-link" href="#lembretes">Ver lembretes</a>
+          </article>
+          <article class="card ops-card highlight">
+            <div class="label">Receita de hoje (realizada)</div>
+            <div class="value ops-value" id="revenueDay">R$ —</div>
+            <div class="hint" id="revenueDayHint"></div>
+          </article>
+        </section>
+
+        <section class="panel panel-alert" id="pendentes" hidden>
+          <h2>Pendentes e atrasados</h2>
+          <p class="sub">
+            Atendimentos que já passaram do horário e ainda não foram fechados — inclusive de dias
+            anteriores. Avance o status, marque falta, remarque ou cancele para limpar a lista.
+          </p>
+          <div class="table-wrap op-wrap">
+            <table class="op-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Pet / Tutor</th>
+                  <th>Serviço · Porte</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="overdueTable"></tbody>
+            </table>
+          </div>
+          <div class="op-cards" id="overdueCards"></div>
+          <p class="loading-state" id="overdueLoading" role="status">Carregando agendamentos...</p>
+          <p class="empty" id="overdueEmpty" hidden>Nenhum atendimento pendente.</p>
+        </section>
+
+        <section class="panel" id="hoje">
+          <h2>Agendamentos de hoje</h2>
+          <p class="sub" id="todayCountLine">Na ordem do horário.</p>
+          <div class="table-wrap op-wrap">
+            <table class="op-table">
+              <thead>
+                <tr>
+                  <th>Horário</th>
+                  <th>Pet / Tutor</th>
+                  <th>Serviço · Porte</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="todayTable"></tbody>
+            </table>
+          </div>
+          <div class="op-cards" id="todayCards"></div>
+          <p class="loading-state" id="todayLoading" role="status">Carregando agendamentos...</p>
+          <p class="empty" id="todayEmpty" hidden>
+            Nenhum agendamento para hoje. Use “Novo agendamento” para encaixar um atendimento.
+          </p>
+        </section>
+
+        <section class="panel" id="lembretes">
+          <h2>Lembretes aos clientes</h2>
+          <p class="sub">
+            Lembretes pendentes e os enviados mais recentes. Sem o serviço de mensagens conectado,
+            envie na mão pelo WhatsApp: ao clicar, o lembrete já fica marcado como enviado. Com o
+            webhook configurado, os vencidos são disparados automaticamente enquanto o painel
+            estiver aberto.
+          </p>
+          <div class="table-wrap op-wrap">
+            <table class="op-table">
+              <thead>
+                <tr>
+                  <th>Pet / Tutor</th>
+                  <th>Serviço</th>
+                  <th>Atendimento</th>
+                  <th>Lembrete</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="remindersTable"></tbody>
+            </table>
+          </div>
+          <div class="op-cards" id="remindersCards"></div>
+          <p class="loading-state" id="remindersLoading" role="status">Carregando lembretes...</p>
+          <p class="empty" id="remindersEmpty" hidden>
+            Nenhum lembrete pendente nem enviado recentemente.
+          </p>
+        </section>
+
+        <section class="panel" id="semana">
+          <h2>Agendamentos da semana</h2>
+          <p class="sub">
+            Ocupação de hoje e dos próximos 6 dias; abaixo, os próximos 7 dias na ordem da data.
+          </p>
+          <div class="week-occupancy" id="weekOccupation" aria-label="Ocupação por dia"></div>
+          <div class="table-wrap op-wrap">
+            <table class="op-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Pet / Tutor</th>
+                  <th>Serviço · Porte</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th><span class="sr-only">Ações</span></th>
+                </tr>
+              </thead>
+              <tbody id="upcomingTable"></tbody>
+            </table>
+          </div>
+          <div class="op-cards" id="upcomingCards"></div>
+          <p class="loading-state" id="upcomingLoading" role="status">Carregando agendamentos...</p>
+          <p class="empty" id="upcomingEmpty" hidden>Nenhum agendamento nos próximos 7 dias.</p>
+        </section>
+
+        <section class="cards cards-compact" aria-label="Faturamento do mês e do ano">
+          <article class="card">
+            <div class="label">Faturamento do mês</div>
+            <div class="value" id="revenueMonth">R$ —</div>
+            <div class="hint" id="revenueMonthHint"></div>
+          </article>
+          <article class="card">
+            <div class="label">Faturamento do ano</div>
+            <div class="value" id="revenueYear">R$ —</div>
+            <div class="hint" id="revenueYearHint"></div>
+          </article>
+        </section>
+
+        <section class="panel panel-compact">
+          <div class="chart-head">
+            <div>
+              <h2 id="chartTitle">Faturamento da semana</h2>
+              <p class="sub">Soma dos atendimentos concluídos no período.</p>
+            </div>
+            <div class="period-toggle" id="periodToggle">
+              <button type="button" data-period="semana" class="active">Semana</button>
+              <button type="button" data-period="mes">Mês</button>
+              <button type="button" data-period="ano">Ano</button>
+            </div>
+          </div>
+          <div class="period-nav">
+            <button type="button" id="periodPrev" aria-label="Período anterior">‹</button>
+            <span id="periodLabel"></span>
+            <button type="button" id="periodNext" aria-label="Próximo período">›</button>
+            <span class="period-total" id="periodTotal"></span>
+          </div>
+          <div class="chart-scroll-wrap" id="chartScrollWrap">
+            <div class="chart chart-compact" id="weekChart"></div>
+          </div>
+          <p class="chart-scroll-hint" id="chartScrollHint" hidden>
+            Role o gráfico para o lado para ver todos os dias do mês.
+          </p>
+        </section>
+
+        <section class="panel panel-compact" id="relatorios">
+          <div class="chart-head">
+            <div>
+              <h2>Relatórios rápidos</h2>
+              <p class="sub" id="reportPeriodLine">Segue o período selecionado no gráfico acima.</p>
+            </div>
+            <button type="button" class="btn-small btn-primary" id="exportCsvBtn">
+              Exportar CSV do período
+            </button>
+          </div>
+          <div class="report-grid">
+            <article class="report-card">
+              <div class="label">Ticket médio</div>
+              <div class="value" id="reportTicket">R$ —</div>
+              <div class="hint" id="reportTicketHint"></div>
+            </article>
+            <article class="report-card">
+              <div class="label">Serviço mais vendido</div>
+              <div class="value report-value-text" id="reportTopService">—</div>
+              <div class="hint" id="reportTopServiceHint"></div>
+            </article>
+            <article class="report-card">
+              <div class="label">Taxa de cancelamento</div>
+              <div class="value" id="reportCancelRate">—</div>
+              <div class="hint" id="reportCancelHint"></div>
+            </article>
+            <article class="report-card">
+              <div class="label">Taxa de falta</div>
+              <div class="value" id="reportMissRate">—</div>
+              <div class="hint" id="reportMissHint"></div>
+            </article>
+            <article class="report-card report-compare">
+              <div class="label">Receita vs. período anterior</div>
+              <div class="value" id="reportCompare">—</div>
+              <div class="hint" id="reportCompareHint"></div>
+            </article>
+          </div>
+          <p class="report-note">
+            Ticket médio e serviço mais vendido contam só atendimentos concluídos. As taxas são
+            sobre todos os agendamentos do período. O CSV traz todos os agendamentos do período
+            exibido, com status e origem.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="../assets/js/phone-mask.js?v=20261230-29"></script>
+    <script src="../assets/js/config.js?v=20261230-29"></script>
+    <script src="../assets/js/db.js?v=20261230-29"></script>
+    <script src="../assets/js/modal.js?v=20261230-29"></script>
+    <script src="../assets/js/admin.js?v=20261230-29"></script>
+  <script>(function(){function paint(){try{var n='';var h=null;try{h=JSON.parse(localStorage.getItem('bp_header_user')||'null');}catch(e){}if(h)n=h.firstName||'';var logged=!!h;var g=document.getElementById('accountGreeting');if(g&&!n){var mm=g.textContent.match(/Olá, ([^!]+)!/);if(mm)n=mm[1];}if(document.cookie.indexOf('sb-')>-1)logged=true;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('sb-')===0&&k.indexOf('auth-token')>-1){logged=true;try{var s=JSON.parse(localStorage.getItem(k)||'null');var u=s&&(s.user||(s.currentSession||{}).user);if(u&&!n){var m=u.user_metadata||{};n=String(m.full_name||m.name||'').trim().split(' ')[0];}}catch(e2){}}}if(logged){document.querySelectorAll('a[href$="login.html"]').forEach(function(l){if(l.textContent.trim()==='Entrar'){l.textContent=n?'Olá, '+n:'Meu perfil';l.href=l.href.replace('login.html','conta.html');l.style.background='#FFD166';l.style.color='#0A3454';l.style.fontWeight='800';l.classList.add('auth-logged');}});}}catch(e){}}paint();var c=0;var t=setInterval(function(){paint();if(++c>30)clearInterval(t);},500);document.addEventListener('click',function(){setTimeout(paint,50);});})();</script>
+<script src="../assets/js/auth-header.js?v=20261230-29"></script>
+</body>
+</html>

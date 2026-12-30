@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Usuários — Beautiful Pets</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23081F33'/%3E%3Cg fill='%23FFD166'%3E%3Cellipse cx='50' cy='68' rx='24' ry='18'/%3E%3Cellipse cx='20' cy='44' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='61' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='81' cy='44' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/admin.css?v=20261230-29" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">Beautiful Pets<small>Painel do administrador</small></div>
+        <nav aria-label="Páginas do painel">
+          <a href="admin.html">Visão geral</a>
+          <a href="admin-agendamentos.html">Agendamentos</a>
+          <a href="admin-precos.html">Preços</a>
+          <a href="admin-usuarios.html" class="active" aria-current="page">Usuários</a>
+          <a href="admin-configuracoes.html">Configurações</a>
+        </nav>
+        <div class="spacer"></div>
+        <a class="side-btn" href="../index.html">← Voltar ao site</a>
+        <button class="side-btn" id="logoutBtn">Sair</button>
+      </aside>
+
+      <main id="conteudo" tabindex="-1" class="content">
+        <div class="topbar">
+          <div class="topbar-title">
+            <h1>Usuários</h1>
+            <p id="todayLabel"></p>
+          </div>
+          <div class="global-search">
+            <label class="sr-only" for="globalSearch">Buscar cliente, pet ou telefone</label>
+            <input
+              id="globalSearch"
+              type="search"
+              placeholder="Buscar cliente, pet ou telefone..."
+              autocomplete="off"
+              aria-expanded="false"
+              aria-controls="globalSearchResults"
+            />
+            <div class="global-search-results" id="globalSearchResults" hidden></div>
+          </div>
+          <div class="bell-wrap">
+            <button
+              class="bell"
+              id="bellBtn"
+              aria-label="Notificações"
+              aria-expanded="false"
+              aria-controls="notifPanel"
+              aria-haspopup="true"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+              </svg>
+              <span class="badge" id="bellBadge" hidden>0</span>
+            </button>
+            <div class="notif-panel" id="notifPanel" hidden>
+              <div class="notif-head">
+                <strong>Notificações</strong>
+                <button id="markAllBtn">Marcar todas como lidas</button>
+              </div>
+              <div class="notif-list" id="notifList">
+                <p class="notif-empty" role="status">Carregando notificações...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel" id="usuarios">
+          <h2>Usuários registrados</h2>
+          <p class="sub">
+            Quem tem conta no site. Clique no nome ou no número de agendamentos para abrir a ficha
+            do cliente, com pets, histórico e as observações do dono. Bloquear ou excluir não apaga
+            os dados nem os agendamentos da pessoa — só impede o acesso, e dá para desfazer depois.
+            Bloqueados e excluídos só aparecem filtrando.
+          </p>
+          <div class="filters">
+            <input
+              id="userSearchInput"
+              type="search"
+              placeholder="Buscar nome, e-mail, telefone ou pet..."
+              aria-label="Buscar usuário por nome, e-mail, telefone ou pet"
+            />
+            <select id="userStatusFilter" aria-label="Filtrar por status da conta">
+              <option value="ativo" selected>Ativos</option>
+              <option value="bloqueado">Bloqueados</option>
+              <option value="excluido">Excluídos</option>
+              <option value="">Todos</option>
+            </select>
+            <select id="userExtraFilter" aria-label="Filtrar por comportamento">
+              <option value="" selected>Todos os clientes</option>
+              <option value="faltas">Com faltas</option>
+              <option value="inativos">Inativos há 60+ dias</option>
+            </select>
+          </div>
+          <p class="results-count" id="usersCounter" role="status"></p>
+          <div class="table-wrap op-wrap">
+            <table class="op-table users-table">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Telefone</th>
+                  <th>Pets</th>
+                  <th>Último atendimento</th>
+                  <th>Próximo</th>
+                  <th>Agendamentos</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTable"></tbody>
+            </table>
+          </div>
+          <div class="op-cards" id="usersCards"></div>
+          <p class="loading-state" id="usersLoading" role="status">Carregando usuários...</p>
+          <p class="empty" id="usersEmpty" hidden>Nenhum usuário encontrado nesse filtro.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="../assets/js/phone-mask.js?v=20261230-29"></script>
+    <script src="../assets/js/config.js?v=20261230-29"></script>
+    <script src="../assets/js/db.js?v=20261230-29"></script>
+    <script src="../assets/js/modal.js?v=20261230-29"></script>
+    <script src="../assets/js/admin.js?v=20261230-29"></script>
+  <script>(function(){function paint(){try{var n='';var h=null;try{h=JSON.parse(localStorage.getItem('bp_header_user')||'null');}catch(e){}if(h)n=h.firstName||'';var logged=!!h;var g=document.getElementById('accountGreeting');if(g&&!n){var mm=g.textContent.match(/Olá, ([^!]+)!/);if(mm)n=mm[1];}if(document.cookie.indexOf('sb-')>-1)logged=true;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('sb-')===0&&k.indexOf('auth-token')>-1){logged=true;try{var s=JSON.parse(localStorage.getItem(k)||'null');var u=s&&(s.user||(s.currentSession||{}).user);if(u&&!n){var m=u.user_metadata||{};n=String(m.full_name||m.name||'').trim().split(' ')[0];}}catch(e2){}}}if(logged){document.querySelectorAll('a[href$="login.html"]').forEach(function(l){if(l.textContent.trim()==='Entrar'){l.textContent=n?'Olá, '+n:'Meu perfil';l.href=l.href.replace('login.html','conta.html');l.style.background='#FFD166';l.style.color='#0A3454';l.style.fontWeight='800';l.classList.add('auth-logged');}});}}catch(e){}}paint();var c=0;var t=setInterval(function(){paint();if(++c>30)clearInterval(t);},500);document.addEventListener('click',function(){setTimeout(paint,50);});})();</script>
+<script src="../assets/js/auth-header.js?v=20261230-29"></script>
+</body>
+</html>

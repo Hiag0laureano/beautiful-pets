@@ -1,0 +1,12 @@
+# Beautiful Pets — quando o domínio final existir, acrescente abaixo a
+# linha absoluta do sitemap, por exemplo:
+# Sitemap: https://SEU-DOMINIO/sitemap.xml
+User-agent: *
+Allow: /
+Disallow: /pages/admin.html
+Disallow: /pages/admin-agendamentos.html
+Disallow: /pages/admin-precos.html
+Disallow: /pages/admin-usuarios.html
+Disallow: /pages/admin-configuracoes.html
+Disallow: /pages/login.html
+Disallow: /pages/conta.html

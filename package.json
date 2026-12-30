@@ -1,0 +1,17 @@
+{
+  "name": "beautiful-pets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site e sistema de agendamento da Beautiful Pets (HTML, CSS e JavaScript).",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.min.css --minify",
+    "format": "prettier --write \"index.html\" \"404.html\" \"pages/*.html\" \"assets/css/style.css\" \"assets/css/admin.css\" \"assets/css/tailwind.input.css\" \"assets/js/*.js\" \"tailwind.config.js\" \"package.json\" \"README.md\"",
+    "check:js": "for f in assets/js/*.js tailwind.config.js; do node --check \"$f\" || exit 1; done",
+    "test:smoke": "node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "tailwindcss": "3.4.19"
+  }
+}

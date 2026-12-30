@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+node_modules/
+
+# Segredos: nunca subir para o GitHub
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Pacotes gerados para entrega
+*.zip

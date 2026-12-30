@@ -1,0 +1,7 @@
+/* Entrada do Tailwind compilado. Não é carregada pelo navegador:
+   `npm run build:css` gera assets/css/tailwind.min.css (purgado e
+   minificado), que é o arquivo commitado e referenciado nas páginas.
+   A identidade própria continua em style.css, carregado depois. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

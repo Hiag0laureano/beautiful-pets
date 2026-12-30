@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Política de Privacidade — Beautiful Pets</title>
+    <meta name="description" content="Como a Beautiful Pets coleta, usa e protege os dados dos clientes e seus pets." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tailwind.min.css?v=20261230-29" />
+    <link rel="stylesheet" href="../assets/css/style.css?v=20261230-29" />
+  </head>
+  <body>
+    <main style="max-width:760px;margin:0 auto;padding:48px 20px 72px;">
+      <p><a href="../index.html">&larr; Voltar para a página inicial</a></p>
+      <h1 style="font-family:'Chewy',cursive;font-size:42px;color:#0A3454;margin:24px 0 8px;">Política de Privacidade</h1>
+      <p style="color:#33566e;">Beautiful Pets — Banho e Tosa · Av. Prof. Xavier de Lima, 643A · WhatsApp (11) 98276-1679</p>
+
+      <h2 style="color:#0A3454;margin-top:36px;">Quais dados coletamos</h2>
+      <p>Ao criar uma conta ou agendar pelo site, coletamos seu nome, e-mail, telefone, endereço (quando informado) e os dados do seu pet (nome, raça e porte), além do histórico de agendamentos. Se você entrar com o Google, recebemos apenas seu nome e e-mail da conta Google.</p>
+
+      <h2 style="color:#0A3454;margin-top:28px;">Para que usamos</h2>
+      <p>Usamos esses dados somente para gerenciar agendamentos de banho e tosa, enviar confirmações e lembretes por e-mail, e entrar em contato sobre o atendimento do seu pet. Não vendemos nem compartilhamos seus dados para publicidade.</p>
+
+      <h2 style="color:#0A3454;margin-top:28px;">Onde ficam guardados</h2>
+      <p>Os dados ficam armazenados em serviço de banco de dados em nuvem (Supabase), com acesso restrito à equipe da loja. Os e-mails transacionais são enviados pelo serviço Brevo. Senhas nunca são guardadas em texto visível.</p>
+
+      <h2 style="color:#0A3454;margin-top:28px;">Seus direitos (LGPD)</h2>
+      <p>Você pode pedir a qualquer momento o acesso, a correção ou a exclusão dos seus dados, falando com a loja pelo WhatsApp (11) 98276-1679. Contas excluídas têm o acesso encerrado e os dados removidos ou anonimizados, respeitadas as obrigações legais de guarda.</p>
+
+      <h2 style="color:#0A3454;margin-top:28px;">Cookies</h2>
+      <p>O site usa apenas armazenamento local do navegador para manter sua sessão de login. Não usamos cookies de rastreamento publicitário.</p>
+
+      <p style="margin-top:40px;color:#33566e;">Última atualização: 30 de dezembro de 2026.</p>
+    </main>
+  <script>(function(){function paint(){try{var n='';var h=null;try{h=JSON.parse(localStorage.getItem('bp_header_user')||'null');}catch(e){}if(h)n=h.firstName||'';var logged=!!h;var g=document.getElementById('accountGreeting');if(g&&!n){var mm=g.textContent.match(/Olá, ([^!]+)!/);if(mm)n=mm[1];}if(document.cookie.indexOf('sb-')>-1)logged=true;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('sb-')===0&&k.indexOf('auth-token')>-1){logged=true;try{var s=JSON.parse(localStorage.getItem(k)||'null');var u=s&&(s.user||(s.currentSession||{}).user);if(u&&!n){var m=u.user_metadata||{};n=String(m.full_name||m.name||'').trim().split(' ')[0];}}catch(e2){}}}if(logged){document.querySelectorAll('a[href$="login.html"]').forEach(function(l){if(l.textContent.trim()==='Entrar'){l.textContent=n?'Olá, '+n:'Meu perfil';l.href=l.href.replace('login.html','conta.html');l.style.background='#FFD166';l.style.color='#0A3454';l.style.fontWeight='800';l.classList.add('auth-logged');}});}}catch(e){}}paint();var c=0;var t=setInterval(function(){paint();if(++c>30)clearInterval(t);},500);document.addEventListener('click',function(){setTimeout(paint,50);});})();</script>
+<script src="../assets/js/auth-header.js?v=20261230-29"></script>
+</body>
+</html>

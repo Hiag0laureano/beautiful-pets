@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Banho e Tosa — Beautiful Pets</title>
+    <meta
+      name="description"
+      content="Banho e tosa na Beautiful Pets: escolha o serviço, o porte e o horário e agende online pelo site."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230A3454'/%3E%3Cg fill='%23FFD166'%3E%3Cellipse cx='50' cy='68' rx='24' ry='18'/%3E%3Cellipse cx='20' cy='44' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='61' cy='30' rx='10' ry='14'/%3E%3Cellipse cx='81' cy='44' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chewy&family=Manrope:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tailwind.min.css?v=20261230-29" />
+    <link rel="stylesheet" href="assets/css/style.css?v=20261230-29" />
+    <!-- SEO/compartilhamento: canonical e og:url relativos até o domínio
+         final existir; ao publicar, troque pelos endereços absolutos
+         (https://SEU-DOMINIO/index.html) — ver README, seção Publicação. -->
+    <link rel="canonical" href="index.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beautiful Pets" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Banho e Tosa — Beautiful Pets" />
+    <meta
+      property="og:description"
+      content="Banho e tosa na Beautiful Pets: escolha o serviço, o porte e o horário e agende online pelo site."
+    />
+    <meta property="og:url" content="index.html" />
+    <meta property="og:image" content="assets/img/og-beautiful-pets.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Golden retriever escovado ao lado do nome Beautiful Pets — banho e tosa"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Banho e Tosa — Beautiful Pets" />
+    <meta
+      name="twitter:description"
+      content="Banho e tosa na Beautiful Pets: escolha o serviço, o porte e o horário e agende online pelo site."
+    />
+    <meta name="twitter:image" content="assets/img/og-beautiful-pets.jpg" />
+    <meta name="theme-color" content="#0A3454" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header
+      class="fixed top-0 inset-x-0 z-50"
+      style="background: rgba(10, 52, 84, 0.92); backdrop-filter: blur(10px)"
+    >
+      <div class="max-w-7xl mx-auto px-5 lg:px-10 h-[72px] flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2 text-[#FFD166]"
+          ><svg class="paw" style="" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="68" rx="26" ry="20" />
+            <ellipse cx="18" cy="42" rx="11" ry="14" transform="rotate(-18 18 42)" />
+            <ellipse cx="39" cy="28" rx="11" ry="15" transform="rotate(-6 39 28)" />
+            <ellipse cx="62" cy="28" rx="11" ry="15" transform="rotate(6 62 28)" />
+            <ellipse cx="83" cy="42" rx="11" ry="14" transform="rotate(18 83 42)" /></svg
+          ><span class="font-display text-3xl text-[#FFFAF2] pt-1">Beautiful Pets</span></a
+        >
+        <nav class="hidden lg:flex items-center gap-1">
+          <a class="navlink active" data-home-nav="home" href="index.html">Home</a
+          ><a class="navlink" data-home-nav="servicos" href="pages/servicos.html">Serviços</a
+          ><a class="navlink" data-home-nav="ritual" href="pages/ritual.html">O Ritual</a
+          ><a class="navlink" data-home-nav="galeria" href="pages/galeria.html">Galeria</a
+          ><a class="navlink" data-home-nav="visite" href="pages/visite.html">Visite</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a class="btn btn-entrar !py-2.5 !px-6 hidden sm:inline-flex" href="pages/login.html"
+            >Entrar</a
+          >
+          <a class="btn !py-2.5 !px-6 hidden sm:inline-flex" href="pages/agendar.html">Agendar</a>
+          <button
+            id="menuBtn"
+            class="lg:hidden text-[#FFFAF2] p-2"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="hidden lg:hidden px-5 pb-5">
+        <nav class="grid gap-1">
+          <a
+            class="block font-extrabold py-3 px-4 rounded-2xl bg-[#FFD166] text-[#0A3454]"
+            data-home-nav="home"
+            href="index.html"
+            >Home</a
+          ><a
+            class="block font-extrabold py-3 px-4 rounded-2xl text-[#FFFAF2]"
+            data-home-nav="servicos"
+            href="pages/servicos.html"
+            >Serviços</a
+          ><a
+            class="block font-extrabold py-3 px-4 rounded-2xl text-[#FFFAF2]"
+            data-home-nav="ritual"
+            href="pages/ritual.html"
+            >O Ritual</a
+          ><a
+            class="block font-extrabold py-3 px-4 rounded-2xl text-[#FFFAF2]"
+            data-home-nav="galeria"
+            href="pages/galeria.html"
+            >Galeria</a
+          ><a
+            class="block font-extrabold py-3 px-4 rounded-2xl text-[#FFFAF2]"
+            data-home-nav="visite"
+            href="pages/visite.html"
+            >Visite</a
+          ><a
+            class="block font-extrabold py-3 px-4 rounded-2xl text-[#FFFAF2]"
+            href="pages/login.html"
+            >Entrar</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <section id="homeScroll" class="relative" style="height: 190vh; background: var(--navy)">
+        <div class="sticky top-0 h-screen overflow-hidden flex flex-col pt-[72px]">
+          <div
+            class="blob w-[460px] h-[460px] -top-44 -left-36"
+            style="background: var(--lilac)"
+          ></div>
+          <div
+            class="blob w-[420px] h-[420px] -top-36 -right-28"
+            style="background: var(--pink)"
+          ></div>
+          <div
+            class="blob w-[360px] h-[360px] bottom-[-140px] right-[-90px]"
+            style="background: var(--bath)"
+          ></div>
+          <div class="relative flex-1 px-4 sm:px-8 lg:px-12 pb-4 pt-3 min-h-0">
+            <div
+              class="relative h-full rounded-[2.2rem] overflow-hidden border-[5px] border-[#FFFAF2]"
+              style="background: #fbf3e4"
+            >
+              <canvas
+                id="frameCanvas"
+                class="absolute inset-0 w-full h-full z-0 pointer-events-none"
+                aria-label="Golden retriever virando a cabeça e piscando conforme a página rola"
+              ></canvas>
+              <div
+                id="heroText"
+                class="absolute z-20 left-6 sm:left-12 lg:left-16 top-[7%] max-w-[86%] sm:max-w-[540px] max-h-[92%]"
+              >
+                <h1
+                  class="font-display leading-[.98]"
+                  style="font-size: clamp(2.6rem, min(7.5vw, 11vh), 6.25rem)"
+                >
+                  <span class="hero-line block">Seu pet</span>
+                  <span class="hero-line block" style="color: var(--pinkd)">lindo, cheiroso</span>
+                  <span class="hero-line block">e feliz!</span>
+                </h1>
+                <p
+                  class="hero-line font-bold text-base sm:text-xl leading-relaxed mt-4 max-w-[26rem]"
+                  style="color: #3d5263"
+                >
+                  Banho e tosa com calma, técnica e muito carinho.
+                </p>
+                <a class="hero-line btn hero-cta mt-6 relative z-30" href="pages/agendar.html"
+                  >Agendar online</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="relative px-8 lg:px-12 pb-5 flex flex-col items-center gap-3">
+            <p id="scrollHint" class="scroll-pill">
+              Role para ver ele acordar
+              <span class="inline-block animate-bounce" aria-hidden="true">↓</span>
+            </p>
+            <div
+              class="scroll-track"
+              role="progressbar"
+              aria-label="Progresso da animação do golden acordando"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="scrollTrack"
+            >
+              <div id="scrollProgress" class="scroll-fill"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SERVIÇOS -->
+      <section id="servicos" class="relative overflow-hidden" style="background: var(--cream)">
+        <div
+          class="blob w-[360px] h-[360px] -top-36 -right-28"
+          style="background: var(--baby)"
+        ></div>
+        <div class="relative max-w-7xl mx-auto px-5 lg:px-10 py-20">
+          <h2 class="reveal font-display text-6xl sm:text-7xl text-center" data-reveal="pop">
+            Nossos serviços
+          </h2>
+          <p
+            class="reveal text-center font-bold text-lg mt-3 opacity-80 max-w-2xl mx-auto"
+            data-delay="0.1"
+          >
+            O preço muda com o porte do pet — e o valor final aparece antes de você confirmar o
+            horário.
+          </p>
+          <div class="grid md:grid-cols-3 gap-6 mt-10 items-stretch">
+            <article
+              class="reveal rounded-[2rem] p-7 text-center flex flex-col"
+              data-reveal="pop"
+              data-delay="0.0"
+              style="background: #f7e3b0"
+            >
+              <div
+                class="w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-[6px] border-white shrink-0"
+              >
+                <img
+                  src="assets/img/photos/hero-800.webp"
+                  srcset="
+                    assets/img/photos/hero-480.webp   480w,
+                    assets/img/photos/hero-800.webp   800w,
+                    assets/img/photos/hero-1200.webp 1200w
+                  "
+                  sizes="192px"
+                  width="800"
+                  height="533"
+                  alt="Banho na Beautiful Pets"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="font-display text-4xl mt-5">Banho</h3>
+              <p class="font-semibold mt-2 opacity-85">
+                Banho completo, secagem e escovação para sair macio e cheiroso.
+              </p>
+              <p class="service-price">
+                <span>a partir de</span>
+                <strong data-price-value="banho">R$ —</strong>
+                <span>· porte P</span>
+              </p>
+              <a class="btn service-cta" href="pages/agendar.html">Agendar banho</a>
+            </article>
+            <article
+              class="reveal rounded-[2rem] p-7 text-center flex flex-col"
+              data-reveal="pop"
+              data-delay="0.12"
+              style="background: #f9d7de"
+            >
+              <div
+                class="w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-[6px] border-white shrink-0"
+              >
+                <img
+                  src="assets/img/photos/shih-800.webp"
+                  srcset="
+                    assets/img/photos/shih-480.webp   480w,
+                    assets/img/photos/shih-800.webp   800w,
+                    assets/img/photos/shih-1200.webp 1200w
+                  "
+                  sizes="192px"
+                  width="800"
+                  height="533"
+                  alt="Tosa na Beautiful Pets"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="font-display text-4xl mt-5">Tosa</h3>
+              <p class="font-semibold mt-2 opacity-85">
+                Tosa na tesoura ou na máquina, com calma e acabamento caprichado.
+              </p>
+              <p class="service-price">
+                <span>a partir de</span>
+                <strong data-price-value="tosa">R$ —</strong>
+                <span>· porte P</span>
+              </p>
+              <a class="btn service-cta" href="pages/agendar.html">Agendar tosa</a>
+            </article>
+            <article
+              class="reveal rounded-[2rem] p-7 text-center flex flex-col"
+              data-reveal="pop"
+              data-delay="0.24"
+              style="background: #e3ddf7"
+            >
+              <div
+                class="w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-[6px] border-white shrink-0"
+              >
+                <img
+                  src="assets/img/photos/golden-800.webp"
+                  srcset="
+                    assets/img/photos/golden-480.webp   480w,
+                    assets/img/photos/golden-800.webp   800w,
+                    assets/img/photos/golden-1200.webp 1200w
+                  "
+                  sizes="192px"
+                  width="800"
+                  height="450"
+                  alt="Banho + Tosa na Beautiful Pets"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3 class="font-display text-4xl mt-5">Banho + Tosa</h3>
+              <p class="font-semibold mt-2 opacity-85">
+                O combo completo para sair lindo, cheiroso e pronto para as fotos.
+              </p>
+              <p class="service-price">
+                <span>a partir de</span>
+                <strong data-price-value="combo">R$ —</strong>
+                <span>· porte P</span>
+              </p>
+              <a class="btn service-cta" href="pages/agendar.html">Agendar banho + tosa</a>
+            </article>
+          </div>
+          <p class="reveal text-center mt-8" data-delay="0.15">
+            <a class="font-extrabold underline underline-offset-4" href="pages/servicos.html"
+              >Ver todos os detalhes dos serviços →</a
+            >
+          </p>
+        </div>
+      </section>
+      <!-- RITUAL -->
+      <section id="ritual" class="relative overflow-hidden" style="background: var(--bath)">
+        <div class="relative max-w-7xl mx-auto px-5 lg:px-10 py-16">
+          <h2
+            class="reveal font-display text-[#FFFAF2] text-6xl sm:text-7xl text-center"
+            data-reveal="pop"
+          >
+            O ritual do banho
+          </h2>
+          <p
+            class="reveal text-center font-extrabold text-lg sm:text-xl mt-3 text-[#FFFAF2]"
+            data-delay="0.1"
+          >
+            Quatro etapas, do primeiro olá ao laço final.
+          </p>
+          <div class="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+            <div class="ritual-line" aria-hidden="true"></div>
+            <article
+              class="reveal relative bg-white rounded-[1.8rem] p-7 text-center"
+              data-reveal="pop"
+              data-delay="0.12"
+            >
+              <span class="ritual-badge" style="background: var(--butter)">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"
+                  />
+                </svg>
+                <span class="ritual-num">1</span>
+              </span>
+              <h3 class="font-display text-3xl mt-4">Chegada</h3>
+              <p class="font-semibold mt-1 opacity-85">
+                A gente conhece seu pet e combina o atendimento.
+              </p>
+            </article>
+            <article
+              class="reveal relative bg-white rounded-[1.8rem] p-7 text-center"
+              data-reveal="pop"
+              data-delay="0.24"
+            >
+              <span class="ritual-badge" style="background: var(--pink)">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 3.5c2.8 3.4 5.5 6.8 5.5 10.2a5.5 5.5 0 1 1-11 0C6.5 10.3 9.2 6.9 12 3.5Z"
+                  />
+                  <path d="M9.5 14.5a2.6 2.6 0 0 0 2.2 2.7" />
+                </svg>
+                <span class="ritual-num">2</span>
+              </span>
+              <h3 class="font-display text-3xl mt-4">Banho</h3>
+              <p class="font-semibold mt-1 opacity-85">
+                Água na temperatura certa e produtos adequados.
+              </p>
+            </article>
+            <article
+              class="reveal relative bg-white rounded-[1.8rem] p-7 text-center"
+              data-reveal="pop"
+              data-delay="0.36"
+            >
+              <span class="ritual-badge" style="background: var(--baby)">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 8h9.5a2.5 2.5 0 1 0-2.4-3.2" />
+                  <path d="M2.5 12.5h13.5a2.5 2.5 0 1 1-2.4 3.2" />
+                  <path d="M3 17h6" />
+                </svg>
+                <span class="ritual-num">3</span>
+              </span>
+              <h3 class="font-display text-3xl mt-4">Secagem</h3>
+              <p class="font-semibold mt-1 opacity-85">Secagem completa e escovação sem nós.</p>
+            </article>
+            <article
+              class="reveal relative bg-white rounded-[1.8rem] p-7 text-center"
+              data-reveal="pop"
+              data-delay="0.48"
+            >
+              <span class="ritual-badge" style="background: var(--lilac)">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="6" cy="6" r="2.6" />
+                  <circle cx="6" cy="18" r="2.6" />
+                  <path d="M8.2 7.8 20 19" />
+                  <path d="M8.2 16.2 20 5" />
+                </svg>
+                <span class="ritual-num">4</span>
+              </span>
+              <h3 class="font-display text-3xl mt-4">Acabamento</h3>
+              <p class="font-semibold mt-1 opacity-85">
+                Tosa, laço ou bandana e aquele cheirinho bom.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- GALERIA -->
+      <section id="galeria" class="relative overflow-hidden" style="background: var(--cream)">
+        <div
+          class="relative max-w-7xl mx-auto px-5 lg:px-10 py-20 grid lg:grid-cols-2 gap-12 items-center"
+        >
+          <div>
+            <h2 class="reveal font-display text-6xl sm:text-7xl leading-[.95]" data-reveal="left">
+              Quem passou<br />por aqui
+            </h2>
+            <p
+              class="reveal font-bold text-lg mt-4 opacity-80 max-w-md"
+              data-reveal="left"
+              data-delay="0.1"
+            >
+              Veja a transformação de perto — e imagine o seu pet saindo assim daqui.
+            </p>
+            <ul class="grid gap-3 mt-7 font-bold">
+              <li class="reveal flex gap-3" data-reveal="left" data-delay="0.15">
+                <span style="color: var(--pinkd)">✓</span>Atendimento com calma, sem pressa
+              </li>
+              <li class="reveal flex gap-3" data-reveal="left" data-delay="0.25">
+                <span style="color: var(--pinkd)">✓</span>Produtos adequados para cada pelagem
+              </li>
+              <li class="reveal flex gap-3" data-reveal="left" data-delay="0.35">
+                <span style="color: var(--pinkd)">✓</span>Finalização com laço ou bandana
+              </li>
+            </ul>
+            <a
+              class="reveal btn mt-8"
+              data-reveal="left"
+              data-delay="0.45"
+              href="pages/galeria.html"
+              >Ver a galeria completa</a
+            >
+          </div>
+          <div class="reveal" data-reveal="right">
+            <figure class="compare home-compare" style="aspect-ratio:1/1">
+              <img
+                class="compare-after"
+                src="assets/img/photos/real-chanel-640.webp"
+                srcset="
+                  assets/img/photos/real-chanel-480.webp   480w,
+                  assets/img/photos/real-chanel-640.webp 640w
+                "
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 560px"
+                width="640"
+                height="640"
+                alt="Depois: a Chanel escovada e cheirosa depois do banho e tosa"
+                loading="lazy"
+                decoding="async"
+               
+              />
+              <img
+                class="compare-before"
+                src="assets/img/photos/real-chanel-antes-640.webp"
+                srcset="
+                  assets/img/photos/real-chanel-antes-480.webp   480w,
+                  assets/img/photos/real-chanel-antes-640.webp 640w
+                "
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 560px"
+                width="640"
+                height="640"
+                alt="Antes ilustrativo: a Chanel antes do banho e tosa"
+                loading="lazy"
+                decoding="async"
+               
+              />
+              <span class="compare-badge compare-badge-before">ANTES</span>
+              <span class="compare-badge compare-badge-after">DEPOIS</span>
+              <span class="compare-line" aria-hidden="true"></span>
+              <span class="compare-handle" aria-hidden="true">&lt;&gt;</span>
+              <input
+                class="compare-range"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Comparar antes e depois da Chanel: arraste ou use as setas do teclado"
+              />
+            </figure>
+            <p class="font-semibold opacity-70 mt-4 text-center lg:text-left">
+              Arraste a linha para comparar a Chanel: o "depois" é a foto real do nosso Instagram e o
+              "antes" é ilustrativo, gerado a partir dela.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- AGENDE + FAQ -->
+      <section id="visite" class="relative overflow-hidden" style="background: var(--navy)">
+        <div
+          class="blob w-[380px] h-[380px] -top-36 -left-28"
+          style="background: var(--bath)"
+        ></div>
+        <div class="relative max-w-7xl mx-auto px-5 lg:px-10 py-20 grid lg:grid-cols-2 gap-12">
+          <div>
+            <h2
+              class="reveal font-display text-[#FFFAF2] text-6xl sm:text-7xl leading-[.95]"
+              data-reveal="left"
+            >
+              Agende o próximo<br />banho!
+            </h2>
+            <p
+              class="reveal text-[#CDE8F5] font-bold text-lg mt-5"
+              data-reveal="left"
+              data-delay="0.1"
+            >
+              Av. Prof. Xavier de Lima, 643A
+            </p>
+            <ol class="reveal booking-steps" data-reveal="left" data-delay="0.15">
+              <li><span>1</span>Escolha o serviço e o porte do seu pet</li>
+              <li><span>2</span>Escolha o dia e um horário livre na agenda</li>
+              <li><span>3</span>Confira o valor e confirme — pronto, horário reservado</li>
+            </ol>
+            <a class="reveal btn mt-8" data-reveal="left" data-delay="0.2" href="pages/agendar.html"
+              >Agendar online</a
+            >
+            <p class="mt-4 font-bold text-[#CDE8F5]">
+              Prefere conversar antes?
+              <a class="underline underline-offset-4 text-[#FFFAF2]" href="pages/visite.html"
+                >Falar com a loja no WhatsApp</a
+              >
+            </p>
+          </div>
+          <div class="grid gap-4 content-start">
+            <h3 class="reveal font-display text-[#FFFAF2] text-4xl" data-reveal="right">
+              Perguntas frequentes
+            </h3>
+            <details class="reveal" data-reveal="right" data-delay="0.0">
+              <summary>
+                <span>Como faço para agendar?</span
+                ><span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="font-semibold mt-3 opacity-85">
+                É só clicar em Agendar, escolher o serviço, o porte do seu pet e o melhor horário. O
+                valor aparece na hora.
+              </p>
+            </details>
+            <details class="reveal" data-reveal="right" data-delay="0.1">
+              <summary>
+                <span>Vocês vendem roupinhas e produtos?</span
+                ><span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="font-semibold mt-3 opacity-85">
+                Não mais. Hoje trabalhamos apenas com banho e tosa.
+              </p>
+            </details>
+            <details class="reveal" data-reveal="right" data-delay="0.2">
+              <summary>
+                <span>Quanto custa?</span><span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="font-semibold mt-3 opacity-85">
+                Banho a partir de <span data-price-value="banho">R$ —</span>, tosa a partir de
+                <span data-price-value="tosa">R$ —</span> e banho + tosa a partir de
+                <span data-price-value="combo">R$ —</span> (porte P). O valor exato, pelo porte do
+                seu pet, aparece antes de confirmar o agendamento.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="relative overflow-hidden" style="background: var(--butter)">
+      <div class="max-w-7xl mx-auto px-5 lg:px-10 pt-14 pb-8">
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <p class="font-display text-5xl sm:text-6xl leading-none">Beautiful Pets</p>
+            <p class="font-bold mt-3 max-w-xs">
+              Banho e tosa para o seu pet sair lindo, cheiroso e feliz.
+            </p>
+            <p class="mt-3 font-semibold opacity-80">Av. Prof. Xavier de Lima, 643A</p>
+          </div>
+          <nav aria-label="Navegação do rodapé">
+            <p class="footer-title">Navegação</p>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="pages/servicos.html">Serviços</a></li>
+              <li><a href="pages/ritual.html">O Ritual</a></li>
+              <li><a href="pages/galeria.html">Galeria</a></li>
+              <li><a href="pages/visite.html">Visite</a></li>
+            </ul>
+          </nav>
+          <div>
+            <p class="footer-title">Agendamento</p>
+            <ul class="footer-links">
+              <li><a href="pages/agendar.html">Agendar online</a></li>
+              <li><a href="pages/login.html">Entrar na minha conta</a></li>
+              <li><a href="pages/visite.html">Falar com a loja no WhatsApp</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-title">Acompanhe</p>
+            <ul class="footer-links">
+              <li>
+                <a href="https://www.instagram.com/beau.tifulpetsss/" target="_blank" rel="noopener"
+                  >Instagram @beau.tifulpetsss</a
+                >
+              </li>
+              <li>
+                <a href="pages/visite.html">Endereço e como chegar</a>
+              </li>
+            </ul>
+            <p class="font-semibold opacity-80 mt-4">
+              Horários de atendimento: confira na página Visite.
+            </p>
+          </div>
+        </div>
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 mt-12 pt-6"
+          style="border-top: 2px solid rgba(10, 52, 84, 0.18)"
+        >
+          <p class="font-bold">© 2026 Beautiful Pets. Todos os direitos reservados.</p>
+          <svg
+            class="paw"
+            style="color: var(--navy); opacity: 0.55"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+          >
+            <ellipse cx="50" cy="68" rx="26" ry="20" />
+            <ellipse cx="18" cy="42" rx="11" ry="14" transform="rotate(-18 18 42)" />
+            <ellipse cx="39" cy="28" rx="11" ry="15" transform="rotate(-6 39 28)" />
+            <ellipse cx="62" cy="28" rx="11" ry="15" transform="rotate(6 62 28)" />
+            <ellipse cx="83" cy="42" rx="11" ry="14" transform="rotate(18 83 42)" />
+          </svg>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+    <script src="assets/js/config.js?v=20261230-29"></script>
+    <script src="assets/js/db.js?v=20261230-29"></script>
+    <script src="assets/js/public-data.js?v=20261230-29"></script>
+    <script src="assets/js/main.js?v=20261230-29"></script>
+    <script src="assets/js/home.js?v=20261230-29"></script>
+  <script>(function(){function paint(){try{var n='';var h=null;try{h=JSON.parse(localStorage.getItem('bp_header_user')||'null');}catch(e){}if(h)n=h.firstName||'';var logged=!!h;var g=document.getElementById('accountGreeting');if(g&&!n){var mm=g.textContent.match(/Olá, ([^!]+)!/);if(mm)n=mm[1];}if(document.cookie.indexOf('sb-')>-1)logged=true;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('sb-')===0&&k.indexOf('auth-token')>-1){logged=true;try{var s=JSON.parse(localStorage.getItem(k)||'null');var u=s&&(s.user||(s.currentSession||{}).user);if(u&&!n){var m=u.user_metadata||{};n=String(m.full_name||m.name||'').trim().split(' ')[0];}}catch(e2){}}}if(logged){document.querySelectorAll('a[href$="login.html"]').forEach(function(l){if(l.textContent.trim()==='Entrar'){l.textContent=n?'Olá, '+n:'Meu perfil';l.href=l.href.replace('login.html','conta.html');l.style.background='#FFD166';l.style.color='#0A3454';l.style.fontWeight='800';l.classList.add('auth-logged');}});}}catch(e){}}paint();var c=0;var t=setInterval(function(){paint();if(++c>30)clearInterval(t);},500);document.addEventListener('click',function(){setTimeout(paint,50);});})();</script>
+<script src="assets/js/auth-header.js?v=20261230-29"></script>
+</body>
+</html>

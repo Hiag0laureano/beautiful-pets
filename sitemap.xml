@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Preparado para o domínio futuro: o protocolo de sitemap exige URLs
+     absolutas, então ao publicar troque cada <loc> relativo pelo endereço
+     completo (https://SEU-DOMINIO/...) — ver README, seção Publicação. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>index.html</loc></url>
+  <url><loc>pages/servicos.html</loc></url>
+  <url><loc>pages/ritual.html</loc></url>
+  <url><loc>pages/galeria.html</loc></url>
+  <url><loc>pages/visite.html</loc></url>
+  <url><loc>pages/agendar.html</loc></url>
+</urlset>
