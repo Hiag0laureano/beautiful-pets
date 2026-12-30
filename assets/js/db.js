@@ -1015,6 +1015,7 @@
       petName: appointment ? appointment.petName : '',
       pet: appointment ? appointment.petName : '',
       phone: appointment ? appointment.phone : '',
+      email: appointment ? appointment.email || '' : '',
       service: appointment ? appointment.service : '',
       size: appointment ? appointment.size : '',
       date: appointment ? appointment.date : '',

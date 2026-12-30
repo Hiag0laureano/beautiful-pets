@@ -948,6 +948,15 @@
       : '';
   }
 
+  // Sem e-mail o cliente não recebeu confirmação e não verá o
+  // agendamento no perfil: selo amarelo para o dono priorizar o
+  // WhatsApp manual perto do horário.
+  function noEmailBadge(email) {
+    return String(email || '').trim()
+      ? ''
+      : ' <span class="no-email-badge" title="Sem e-mail: não recebeu confirmação. Priorize avisar pelo WhatsApp.">Sem e-mail</span>';
+  }
+
   // Bloco pet/tutor compartilhado pela linha da tabela e pelo cartão
   // do celular: nome capitalizado, selo Manual, telefone com
   // WhatsApp ao lado, raça, observação e motivo de cancelamento.
@@ -958,7 +967,7 @@
     return `
       <strong>${escapeHtml(capName(a.petName))} ${originBadge(a)}${
         isOverdue(a) ? ' <span class="overdue-badge">Atrasado</span>' : ''
-      }</strong>
+      }${isActive(a) ? noEmailBadge(a.email) : ''}</strong>
       <span>${escapeHtml(capName(a.tutorName))} · ${escapeHtml(displayPhone(a.phone))}${whatsapp}</span>
       ${a.breed ? `<span class="breed-line">${escapeHtml(capName(a.breed))}</span>` : ''}
       ${a.notes ? `<span class="note-line">Obs.: ${escapeHtml(a.notes)}</span>` : ''}
@@ -2644,9 +2653,20 @@
   // pendentes primeiro, depois os próximos e os enviados recentes.
   function renderReminders() {
     if (!$('remindersTable')) return;
+    // Pendentes: vencidos primeiro e, entre eles, quem está sem
+    // e-mail na frente (não recebeu confirmação, depende do
+    // WhatsApp manual); depois por horário de disparo.
     const pending = remindersCache
       .filter((r) => r.status === 'pendente')
-      .sort((a, b) => String(a.sendAt).localeCompare(String(b.sendAt)));
+      .sort((a, b) => {
+        const overdueA = new Date(a.sendAt).getTime() <= Date.now() ? 0 : 1;
+        const overdueB = new Date(b.sendAt).getTime() <= Date.now() ? 0 : 1;
+        if (overdueA !== overdueB) return overdueA - overdueB;
+        const noEmailA = String(a.email || '').trim() ? 1 : 0;
+        const noEmailB = String(b.email || '').trim() ? 1 : 0;
+        if (noEmailA !== noEmailB) return noEmailA - noEmailB;
+        return String(a.sendAt).localeCompare(String(b.sendAt));
+      });
     const sent = remindersCache
       .filter((r) => r.status === 'enviado')
       .sort((a, b) => String(b.sentAt || '').localeCompare(String(a.sentAt || '')))
@@ -2659,7 +2679,7 @@
       const hasPhone = hasWhatsapp(reminder.phone);
       return {
         overdue,
-        pet: `<strong>${escapeHtml(capName(reminder.petName))}</strong>
+        pet: `<strong>${escapeHtml(capName(reminder.petName))}${isPending ? noEmailBadge(reminder.email) : ''}</strong>
           <span>${escapeHtml(capName(reminder.tutorName))} · ${escapeHtml(reminder.phone ? displayPhone(reminder.phone) : 'sem telefone')}</span>`,
         service: escapeHtml(serviceLabel(reminder.service)),
         when: `${formatDateBr(reminder.date)}<br />às ${escapeHtml(reminder.time)}`,

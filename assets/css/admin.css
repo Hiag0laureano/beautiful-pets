@@ -1526,6 +1526,23 @@ main:focus {
   margin-left: 0.35rem;
   white-space: nowrap;
 }
+/* Sem e-mail: cliente não recebeu confirmação nem verá o
+   agendamento no perfil — prioridade de WhatsApp manual. */
+.no-email-badge {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0a3454;
+  background: #ffd166;
+  border: 1px solid #e5b94e;
+  border-radius: 9999px;
+  padding: 0.08rem 0.5rem;
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
 .breed-line {
   display: block;
 }
