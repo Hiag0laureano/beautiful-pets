@@ -38,6 +38,13 @@ create table if not exists public.profiles (
   -- agendamentos da pessoa continuam no banco.
   status text not null default 'ativo'
     check (status in ('ativo', 'bloqueado', 'excluido')),
+  -- Registro de aceite dos termos: quem grava é o trigger
+  -- guard_profile no nascimento do perfil (data/hora do servidor
+  -- + versão vigente dos termos). Conta antiga, criada antes
+  -- deste registro existir, fica com null: aceite não se fabrica
+  -- retroativamente.
+  terms_accepted_at timestamptz,
+  terms_version text,
   created_at timestamptz not null default now()
 );
 
@@ -251,6 +258,11 @@ alter table public.profiles add column if not exists email text;
 alter table public.profiles add column if not exists status text
   not null default 'ativo'
   check (status in ('ativo', 'bloqueado', 'excluido'));
+-- Registro de aceite dos termos (ver guard_profile). Sem default
+-- e sem backfill de propósito: perfil que já existia fica null,
+-- porque não há prova de quando ele aceitou.
+alter table public.profiles add column if not exists terms_accepted_at timestamptz;
+alter table public.profiles add column if not exists terms_version text;
 
 -- Preenche o e-mail dos perfis que já existiam a partir do Auth.
 update public.profiles p
@@ -602,7 +614,13 @@ create policy "só admin apaga notas de clientes" on public.admin_client_notes
 -- no cadastro, nem editando o próprio perfil. Sem isso, bastava
 -- um update esperto pelo console do navegador para virar admin
 -- ou se desbloquear sozinho. Nome, telefone e endereço continuam
--- editáveis normalmente.
+-- editáveis normalmente. É aqui também que nasce o registro de
+-- aceite dos termos: no INSERT o servidor carimba data/hora e a
+-- versão vigente ('2027-01-01', a data da última atualização da
+-- página de termos — ao publicar termos novos, atualize a versão
+-- aqui), ignorando o que o cliente mandar; no UPDATE o registro
+-- é imutável e volta ao valor que já estava, inclusive null de
+-- conta antiga.
 create or replace function public.guard_profile()
 returns trigger
 language plpgsql
@@ -619,6 +637,10 @@ begin
     -- do login (não o que vier no pedido).
     new.role := 'cliente';
     new.status := 'ativo';
+    -- Aceite dos termos carimbado pelo servidor, nunca pelo
+    -- cliente: vale o relógio e a versão daqui.
+    new.terms_accepted_at := now();
+    new.terms_version := '2027-01-01';
     if nullif(auth.jwt() ->> 'email', '') is not null then
       new.email := auth.jwt() ->> 'email';
     end if;
@@ -626,6 +648,11 @@ begin
   end if;
 
   -- UPDATE de cliente comum: os campos sensíveis ficam como estão.
+  -- O registro de aceite é imutável: restaura o que já estava em
+  -- vez de aceitar o valor do pedido (e conta antiga com null
+  -- continua null, sem aceite retroativo fabricado).
+  new.terms_accepted_at := old.terms_accepted_at;
+  new.terms_version := old.terms_version;
   if new.id is distinct from old.id then
     raise exception 'O perfil não pode mudar de dono.';
   end if;
