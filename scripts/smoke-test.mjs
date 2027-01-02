@@ -2,7 +2,9 @@
 // (cabeçalho sem Supabase), agendar, conta e painel. Roda com
 // `npm run test:smoke` depois do `npm install`. Não acessa rede:
 // scripts externos (fontes, GSAP, supabase-js) são ignorados e o
-// sistema roda no modo demonstração (localStorage).
+// sistema roda no modo demonstração (localStorage), que só existe
+// em localhost sem as chaves reais — por isso o config.js é
+// esvaziado ao carregar, exceto no teste do modo indisponível.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +26,7 @@ async function until(fn, timeout = 4000) {
   return fn();
 }
 
-function loadPage(file, { width = 1280 } = {}) {
+function loadPage(file, { width = 1280, keepRealKeys = false } = {}) {
   const html = readFileSync(join(root, file), 'utf8');
   const errors = [];
   const dom = new JSDOM(html, {
@@ -78,7 +80,14 @@ function loadPage(file, { width = 1280 } = {}) {
     .map((script) => script.getAttribute('src'))
     .filter((src) => !src.startsWith('http'))
     .map((src) => src.split('?')[0].replace(/^\.\.\//, ''));
-  const run = (src) => window.eval(readFileSync(join(root, src), 'utf8'));
+  const run = (src) => {
+    window.eval(readFileSync(join(root, src), 'utf8'));
+    // Sem as chaves reais, localhost cai no modo demonstração.
+    if (!keepRealKeys && src.endsWith('config.js') && window.BP_CONFIG) {
+      window.BP_CONFIG.SUPABASE_URL = '';
+      window.BP_CONFIG.SUPABASE_ANON_KEY = '';
+    }
+  };
   return { dom, window, errors, scripts, run };
 }
 
@@ -428,6 +437,35 @@ for (const [label, width, dir] of [
     document.querySelector('.admin-toast.show') !== null,
   );
   check('configurações: sem alert/confirm nativos nem erros', page.errors.length === 0);
+}
+
+// --- indisponível: chaves reais sem a biblioteca nunca vira demo ---
+{
+  const page = loadPage('pages/login.html', { keepRealKeys: true });
+  page.scripts.forEach(page.run);
+  await wait(80);
+  const { document } = page.window;
+  check('indisponível: modo não é demo', page.window.BPDB.mode === 'indisponivel');
+  check(
+    'indisponível: aviso com WhatsApp no topo',
+    document.getElementById('bpUnavailableBanner')?.textContent.includes('98276-1679'),
+  );
+  check('indisponível: sem caixa de demonstração', document.getElementById('demoBox') === null);
+  let recusou = false;
+  try {
+    await page.window.BPDB.createAppointment({ petName: 'Teste' });
+  } catch (error) {
+    recusou = /indisponível/.test(error.message);
+  }
+  check('indisponível: agendar recusa em vez de salvar local', recusou);
+  check(
+    'indisponível: nada gravado no navegador',
+    page.window.localStorage.getItem('bp_appointments') === null,
+  );
+  check('login: links de termos e privacidade', Boolean(
+    document.querySelector('a[href="termos.html"]') &&
+      document.querySelector('a[href="privacidade.html"]'),
+  ));
 }
 
 console.log(failures ? `\n${failures} falha(s)` : '\nTudo certo.');
