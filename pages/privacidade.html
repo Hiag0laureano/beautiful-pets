@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="../assets/css/tailwind.min.css?v=20261230-30" />
     <link rel="stylesheet" href="../assets/css/style.css?v=20261230-30" />
   </head>
-  <body>
+  <body style="background:#FFFAF2;color:#0A3454">
     <main style="max-width:760px;margin:0 auto;padding:48px 20px 72px;">
-      <p><a href="../index.html">&larr; Voltar para a página inicial</a></p>
+      <p><a href="../index.html" style="color:#BE4678;font-weight:800">&larr; Voltar para a página inicial</a></p>
       <h1 style="font-family:'Chewy',cursive;font-size:42px;color:#0A3454;margin:24px 0 8px;">Política de Privacidade</h1>
       <p style="color:#33566e;">Beautiful Pets — Banho e Tosa · Av. Prof. Xavier de Lima, 643A · WhatsApp (11) 98276-1679</p>
 
@@ -32,7 +32,7 @@
       <h2 style="color:#0A3454;margin-top:28px;">Cookies</h2>
       <p>O site usa apenas armazenamento local do navegador para manter sua sessão de login. Não usamos cookies de rastreamento publicitário.</p>
 
-      <p style="margin-top:40px;color:#33566e;">Última atualização: 1º de janeiro de 2027. Veja também os <a href="termos.html">Termos de Uso</a>.</p>
+      <p style="margin-top:40px;color:#33566e;">Última atualização: 1º de janeiro de 2027. Veja também os <a href="termos.html" style="color:#BE4678;font-weight:800">Termos de Uso</a>.</p>
     </main>
   <script>(function(){function paint(){try{var n='';var h=null;try{h=JSON.parse(localStorage.getItem('bp_header_user')||'null');}catch(e){}if(h)n=h.firstName||'';var logged=!!h;var g=document.getElementById('accountGreeting');if(g&&!n){var mm=g.textContent.match(/Olá, ([^!]+)!/);if(mm)n=mm[1];}if(document.cookie.indexOf('sb-')>-1)logged=true;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(k.indexOf('sb-')===0&&k.indexOf('auth-token')>-1){logged=true;try{var s=JSON.parse(localStorage.getItem(k)||'null');var u=s&&(s.user||(s.currentSession||{}).user);if(u&&!n){var m=u.user_metadata||{};n=String(m.full_name||m.name||'').trim().split(' ')[0];}}catch(e2){}}}if(logged){document.querySelectorAll('a[href$="login.html"]').forEach(function(l){if(l.textContent.trim()==='Entrar'){l.textContent=n?'Olá, '+n:'Meu perfil';l.href=l.href.replace('login.html','conta.html');l.style.background='#FFD166';l.style.color='#0A3454';l.style.fontWeight='800';l.classList.add('auth-logged');}});}}catch(e){}}paint();var c=0;var t=setInterval(function(){paint();if(++c>30)clearInterval(t);},500);document.addEventListener('click',function(){setTimeout(paint,50);});})();</script>
 <script src="../assets/js/auth-header.js?v=20261230-30"></script>
