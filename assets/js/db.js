@@ -1,13 +1,25 @@
 // Camada de dados do sistema de agendamento.
 //
 // Todas as páginas falam com window.BPDB e não sabem onde os dados
-// moram. Se o config.js tiver as chaves do Supabase e a biblioteca
-// estiver carregada na página, usa o banco real. Senão, cai para o
-// localStorage (modo demonstração), com a mesma API assíncrona.
+// moram. Com as chaves reais no config.js e a biblioteca do
+// Supabase carregada, usa o banco real. Se as chaves reais estão
+// presentes mas a biblioteca não carregou (CDN fora do ar, rede do
+// visitante bloqueando), o sistema fica INDISPONÍVEL: nada é salvo
+// no navegador como se fosse de verdade. O modo demonstração
+// (localStorage) só existe em localhost e sem chaves reais, para
+// desenvolvimento e para o smoke test.
 
 (function () {
   const config = window.BP_CONFIG || {};
-  const useSupabase = Boolean(config.SUPABASE_URL && config.SUPABASE_ANON_KEY && window.supabase);
+  const hasRealKeys = Boolean(config.SUPABASE_URL && config.SUPABASE_ANON_KEY);
+  const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(window.location.hostname);
+  const useSupabase = Boolean(hasRealKeys && window.supabase);
+  const demoMode = Boolean(!hasRealKeys && isLocalhost);
+  const unavailable = !useSupabase && !demoMode;
+  const whatsappDigits = String(config.OWNER_WHATSAPP || '5511982761679').replace(/\D/g, '');
+  const unavailableMessage =
+    'O sistema de agendamento está indisponível no momento. ' +
+    'Chame a loja no WhatsApp (11) 98276-1679 para agendar ou tirar dúvidas.';
 
   let client = null;
   if (useSupabase) {
@@ -230,7 +242,7 @@
   // hoje, pelo mês e pelo ano, para o dashboard já mostrar números.
   // Todos levam demo: true para nunca se confundirem com dados reais.
   function seedDemo() {
-    if (useSupabase || localStorage.getItem(KEYS.seeded)) return;
+    if (!demoMode || localStorage.getItem(KEYS.seeded)) return;
 
     const demo = [
       // hoje
@@ -397,7 +409,7 @@
   // status 'ativo' nos cadastros antigos e cria os clientes fictícios
   // uma única vez, para a tela de usuários não abrir vazia.
   (function ensureDemoUsers() {
-    if (useSupabase || localStorage.getItem('bp_demo_users_v1')) return;
+    if (!demoMode || localStorage.getItem('bp_demo_users_v1')) return;
     const users = read(KEYS.users, []);
     let changed = false;
     users.forEach((u) => {
@@ -920,7 +932,7 @@
   // vez (flag própria): quem apagar os lembretes depois não os vê
   // renascer, e nada duplica nas execuções seguintes.
   (function ensureDemoReminders() {
-    if (useSupabase || localStorage.getItem('bp_demo_reminders_v1')) return;
+    if (!demoMode || localStorage.getItem('bp_demo_reminders_v1')) return;
     if (read(KEYS.reminders, []).length === 0) {
       const settings = normalizeSettings(read(KEYS.settings, {}));
       const today = daysFromToday(0);
@@ -952,7 +964,7 @@
   // - lembrete pendente demo recalcula o sendAt exato (horário menos
   //   antecedência configurada), desfazendo o antigo "vence agora".
   (function fixDemoData() {
-    if (useSupabase || localStorage.getItem('bp_demo_fix_v2')) return;
+    if (!demoMode || localStorage.getItem('bp_demo_fix_v2')) return;
     const formatBr = (phone) => {
       const digits = String(phone || '').replace(/\D/g, '');
       if (digits.length === 11)
@@ -1122,7 +1134,9 @@
   // ---------- API pública ----------
 
   window.BPDB = {
-    mode: useSupabase ? 'supabase' : 'local',
+    mode: useSupabase ? 'supabase' : demoMode ? 'local' : 'indisponivel',
+    unavailable,
+    unavailableMessage,
     SERVICES,
     APPOINTMENT_STATUSES,
     STATUS_LABELS,
@@ -2425,4 +2439,42 @@
       return publicUser(user, { includeAdminNotes: true });
     },
   };
+
+  // Sistema indisponível: nenhuma operação lê ou grava dado local
+  // fingindo ser real. Toda chamada da API recusa com a mesma
+  // mensagem, e um aviso fixo no topo da página orienta o cliente
+  // a chamar a loja no WhatsApp (vale para login, agendar, conta
+  // e painel, sem tela presa em "carregando" sem explicação).
+  if (unavailable) {
+    Object.keys(window.BPDB).forEach((key) => {
+      if (typeof window.BPDB[key] === 'function') {
+        window.BPDB[key] = async () => {
+          throw new Error(unavailableMessage);
+        };
+      }
+    });
+    const showUnavailableBanner = () => {
+      if (!document.body || document.getElementById('bpUnavailableBanner')) return;
+      const banner = document.createElement('div');
+      banner.id = 'bpUnavailableBanner';
+      banner.setAttribute('role', 'alert');
+      banner.style.cssText =
+        'background:#9b2226;color:#fff;font-weight:700;text-align:center;' +
+        'padding:14px 20px;font-size:16px;line-height:1.45;position:relative;z-index:60;';
+      banner.append(document.createTextNode(unavailableMessage + ' '));
+      const link = document.createElement('a');
+      link.href = 'https://wa.me/' + whatsappDigits;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Abrir o WhatsApp da loja';
+      link.style.cssText = 'color:#FFD166;text-decoration:underline;';
+      banner.append(link);
+      document.body.prepend(banner);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', showUnavailableBanner);
+    } else {
+      showUnavailableBanner();
+    }
+  }
 })();

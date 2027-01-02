@@ -23,9 +23,6 @@
   // na aba de criar conta.
   setMode(new URLSearchParams(location.search).get('modo') === 'cadastro' ? 'register' : 'login');
 
-  // A caixa com o acesso de demonstração só aparece no modo local.
-  if (BPDB.mode === 'local') $('demoBox').classList.remove('hidden');
-
   // Entrar com o Google: visível nas duas abas. Em caso de
   // sucesso o navegador sai para o Google e volta logado em
   // conta.html; aqui só tratamos o erro de nem conseguir sair

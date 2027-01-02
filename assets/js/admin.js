@@ -22,6 +22,17 @@
     return typeof formatPhone === 'function' ? formatPhone(raw) : raw;
   };
 
+  // Sistema indisponível: o aviso do topo (db.js) já explica e
+  // orienta o WhatsApp; não redireciona para o login em loop.
+  if (BPDB.unavailable) {
+    document.querySelectorAll('body *').forEach((el) => {
+      if (!el.children.length && /^Carregando/.test(el.textContent.trim())) {
+        el.textContent = 'Sistema indisponível no momento.';
+      }
+    });
+    return;
+  }
+
   const user = await BPDB.currentUser();
   if (!user || user.role !== 'admin') {
     window.location.href = 'login.html';

@@ -44,7 +44,7 @@
   // dados atuais.
   let currentUserId = null;
   window.addEventListener('pageshow', async (event) => {
-    if (!event.persisted) return;
+    if (!event.persisted || BPDB.unavailable) return;
     closeCancelModal();
     closeRescheduleModal();
     hideRescheduleBanner();
@@ -77,6 +77,11 @@
     load();
     loadPets();
   });
+
+  if (BPDB.unavailable) {
+    $('accountGreeting').textContent = BPDB.unavailableMessage;
+    return;
+  }
 
   const user = await BPDB.currentUser();
     if (window.updateAuthLinks) window.updateAuthLinks();

@@ -219,6 +219,15 @@
   }
 
   async function init() {
+    // Sistema indisponível: aviso visível e confirmar desligado,
+    // para ninguém preencher tudo e só descobrir no fim.
+    if (BPDB.unavailable) {
+      showError(BPDB.unavailableMessage);
+      $('barSubmitBtn').disabled = true;
+      $('timeHint').textContent = 'Agendamento online indisponível no momento.';
+      renderSummary();
+      return;
+    }
     prices = await BPDB.getPrices();
     settings = await BPDB.getSettings();
     document.querySelectorAll('[data-price-from]').forEach((el) => {
