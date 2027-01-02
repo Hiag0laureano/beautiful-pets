@@ -125,10 +125,13 @@ pensando no plano gratuito — e no que acontece se um dia passar do limite.
 ```
 
 Um detalhe que vale explicar: o `db.js` conversa com o Supabase quando ele
-está configurado no `config.js`. Se não estiver, o site cai para um modo de
-demonstração com `localStorage`, o que permite abrir e testar tudo sem banco
-nenhum. Foi assim que o projeto nasceu — primeiro a experiência inteira
-funcionando local, depois o banco real.
+está configurado no `config.js`. O modo de demonstração com `localStorage`
+só existe em localhost e sem as chaves reais, para desenvolvimento e para o
+smoke test. Com as chaves reais presentes, se a biblioteca do Supabase não
+carregar, o sistema se declara indisponível e orienta chamar a loja no
+WhatsApp — nunca salva no navegador fingindo que agendou de verdade. Foi
+assim que o projeto nasceu — primeiro a experiência inteira funcionando
+local, depois o banco real.
 
 ## Rodando local
 
@@ -139,8 +142,9 @@ npx serve .
 # ou a extensão Live Server do VS Code
 ```
 
-Sem configurar nada, ele roda em modo demonstração (dados no navegador,
-usuário admin de teste criado automaticamente). Para mexer no CSS:
+Com o `config.js` atual (chaves reais), rodar local usa o banco de verdade.
+Para o modo demonstração, esvazie as chaves do Supabase no `config.js` e
+abra via localhost. Para mexer no CSS:
 
 ```bash
 npm install
