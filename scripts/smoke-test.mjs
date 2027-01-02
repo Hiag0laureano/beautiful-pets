@@ -439,6 +439,55 @@ for (const [label, width, dir] of [
   check('configurações: sem alert/confirm nativos nem erros', page.errors.length === 0);
 }
 
+// --- aceite dos termos: cadastro carimba, edição não mexe ---
+{
+  const page = loadPage('pages/login.html');
+  page.run('assets/js/config.js');
+  page.run('assets/js/db.js');
+  const created = await page.window.BPDB.registerUser({
+    name: 'Maria Aceite',
+    email: 'maria@aceite.com',
+    password: 'teste123',
+    phone: '(11) 98276-1679',
+  });
+  check(
+    'aceite: cadastro grava data/hora e versão dos termos',
+    Boolean(created.termsAcceptedAt) &&
+      !Number.isNaN(Date.parse(created.termsAcceptedAt)) &&
+      created.termsVersion === '2027-01-01',
+  );
+  const stored = JSON.parse(page.window.localStorage.getItem('bp_users') || '[]').find(
+    (u) => u.email === 'maria@aceite.com',
+  );
+  check(
+    'aceite: registro fica salvo no perfil',
+    stored &&
+      stored.termsAcceptedAt === created.termsAcceptedAt &&
+      stored.termsVersion === '2027-01-01',
+  );
+  const edited = await page.window.BPDB.updateProfile({
+    name: 'Maria Aceite Editada',
+    termsAcceptedAt: '2000-01-01T00:00:00.000Z',
+    termsVersion: '1999-01-01',
+  });
+  check(
+    'aceite: editar o perfil não altera o registro',
+    edited.name === 'Maria Aceite Editada' &&
+      edited.termsAcceptedAt === created.termsAcceptedAt &&
+      edited.termsVersion === '2027-01-01',
+  );
+  // Conta antiga (seed, sem o campo): continua sem registro,
+  // nada de aceite retroativo fabricado.
+  await page.window.BPDB.logout();
+  await page.window.BPDB.login('admin@beautifulpets.com.br', 'admin123');
+  const admin = await page.window.BPDB.currentUser();
+  check(
+    'aceite: conta antiga segue sem registro (null)',
+    admin.termsAcceptedAt === null && admin.termsVersion === null,
+  );
+  check('aceite: sem erros', page.errors.length === 0);
+}
+
 // --- indisponível: chaves reais sem a biblioteca nunca vira demo ---
 {
   const page = loadPage('pages/login.html', { keepRealKeys: true });
