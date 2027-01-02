@@ -41,6 +41,13 @@
 
   const SERVICES = { banho: 'Banho', tosa: 'Tosa', combo: 'Banho + Tosa' };
 
+  // Versão vigente dos termos de uso (data da última atualização
+  // da página de termos). No banco real quem carimba o aceite é
+  // o trigger guard_profile, com esta mesma versão; aqui ela só
+  // serve para o modo demonstração nascer com o mesmo registro.
+  // Ao publicar termos novos, atualize nos dois lugares.
+  const TERMS_VERSION = '2027-01-01';
+
   // Status do agendamento. Os antigos mantêm a grafia de sempre
   // ('concluído' com acento); os operacionais novos são chegou,
   // em_atendimento, pronto e faltou. Fluxo normal:
@@ -504,6 +511,10 @@
     });
     if (!rest.status) rest.status = 'ativo';
     if (!rest.createdAt) rest.createdAt = null;
+    // Conta antiga sem registro de aceite continua sem: null,
+    // nunca uma data inventada.
+    if (rest.termsAcceptedAt === undefined) rest.termsAcceptedAt = null;
+    if (rest.termsVersion === undefined) rest.termsVersion = null;
     return rest;
   }
 
@@ -598,6 +609,8 @@
         city: '',
         role: 'cliente',
         status: 'ativo',
+        termsAcceptedAt: null,
+        termsVersion: null,
         createdAt: null,
       };
     }
@@ -614,6 +627,8 @@
       city: data.city || '',
       role: data.role || 'cliente',
       status: data.status || 'ativo',
+      termsAcceptedAt: data.terms_accepted_at || null,
+      termsVersion: data.terms_version || null,
       createdAt: data.created_at || null,
     };
   }
@@ -2110,6 +2125,10 @@
         phone: phone || '',
         role: 'cliente',
         status: 'ativo',
+        // Mesmo registro que o trigger grava no banco real:
+        // aceite carimbado na criação, com a versão vigente.
+        termsAcceptedAt: new Date().toISOString(),
+        termsVersion: TERMS_VERSION,
         createdAt: new Date().toISOString(),
         passwordHash: hashPassword(password),
       };
@@ -2180,7 +2199,9 @@
     },
 
     // Salva os dados do perfil (nome, telefone e endereço). O e-mail
-    // é o login e não muda por aqui.
+    // é o login e não muda por aqui. Só PROFILE_FIELDS passa: o
+    // registro de aceite dos termos fica fora de propósito, editar
+    // o perfil nunca altera data nem versão do aceite.
     async updateProfile(patch) {
       const clean = {};
       PROFILE_FIELDS.forEach((field) => {
